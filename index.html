@@ -1,67 +1,107 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Browse Redmi smartphones listed on Xiaomi India. Compare models, prices and configurations.">
-<title>Redmi Mobile Store | Redmi Smartphone Catalogue</title>
-<style>
-:root{--red:#e2231a;--ink:#171717;--muted:#6b7280;--line:#e9e9e9;--bg:#f6f6f6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif}
-header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0001}
-.head{max-width:1200px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{font-size:25px;font-weight:900;color:var(--red);white-space:nowrap}.brand span{color:#222}
-.search{display:flex;flex:1;min-width:220px;background:#f3f3f3;border-radius:30px;overflow:hidden}
-.search input{flex:1;min-width:0;border:0;background:none;padding:13px 17px;outline:0}.search button,.btn{background:var(--red);color:white;border:0;border-radius:24px;padding:11px 19px;font-weight:700;cursor:pointer}
-nav{border-top:1px solid var(--line);display:flex;gap:24px;padding:10px max(20px,calc((100% - 1160px)/2));overflow:auto;white-space:nowrap}nav a{color:#444;text-decoration:none;font-weight:700}
-main{max-width:1200px;margin:24px auto;padding:0 18px}
-.hero{background:linear-gradient(120deg,#171717,#651a17,#bd2019);color:white;border-radius:22px;padding:34px 28px;margin-bottom:22px}
-.hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 8px}.hero p{margin:0;color:#f4dedd}
-.disclaimer{background:#fff8e8;border:1px solid #f1dfb2;border-radius:12px;padding:12px 14px;color:#6e541c;margin:16px 0;font-size:13px}
-.filters{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.filters input,.filters select{padding:11px;border:1px solid #ddd;border-radius:10px;background:#fff;min-width:145px;flex:1}
-.series{display:flex;gap:8px;overflow:auto;margin:12px 0 18px}.series button{white-space:nowrap;background:white;border:1px solid #ddd;border-radius:24px;padding:9px 15px;font-weight:700;cursor:pointer}.series button.active{border-color:var(--red);color:var(--red)}
-.count{color:var(--muted);margin:10px 0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column}
-.visual{height:190px;display:grid;place-items:center;background:linear-gradient(145deg,#f9f9f9,#ededed);position:relative}
-.phone{width:82px;height:155px;border:5px solid #222;border-radius:17px;background:linear-gradient(145deg,#343c4b,#0b1018);box-shadow:12px 15px 22px #0003;position:relative}
-.phone:before{content:"";position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:9px;background:#252b34;box-shadow:0 0 0 2px #737b84}
-.phone:after{content:"";position:absolute;top:18px;left:17px;width:7px;height:7px;background:#d7dce4;border-radius:50%;box-shadow:13px 0 #d7dce4,0 13px #d7dce4}
-.tag{position:absolute;left:12px;top:12px;background:#fff0ef;color:var(--red);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}
-.body{padding:15px;display:flex;flex-direction:column;flex:1}.body h3{font-size:16px;line-height:1.3;margin:0 0 8px;min-height:42px}
-.meta{font-size:12px;color:var(--muted)}.price{font-size:21px;font-weight:900;margin-top:9px}.mrp{font-size:12px;color:#999;text-decoration:line-through;margin-left:7px;font-weight:400}
-.variant{font-size:12px;color:#555;margin:8px 0}.spec{font-size:12px;color:#626262;min-height:58px;margin:4px 0 12px}
-.actions{display:flex;gap:8px;margin-top:auto}.actions a{flex:1;text-align:center;text-decoration:none;padding:10px 8px;border-radius:22px;font-size:12px;font-weight:800}.official{background:var(--red);color:white}.details{border:1px solid #ddd;color:#333}
-.empty{background:white;padding:35px;border-radius:14px;text-align:center;grid-column:1/-1;color:#666}
-footer{margin-top:40px;background:#171717;color:white;padding:30px 20px;text-align:center;font-size:13px}footer a{color:#ffb4af}
-@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){.head{padding:12px}.brand{font-size:21px}.search{order:2;flex-basis:100%}main{padding:0 12px;margin:15px auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.visual{height:155px}.phone{transform:scale(.85)}.body{padding:11px}.body h3{font-size:14px;min-height:37px}.price{font-size:18px}.actions{flex-direction:column}.hero{padding:25px 20px}}
-</style></head>
-<body>
-<header><div class="head"><div class="brand">REDMI <span>STORE</span></div><form class="search" id="searchForm"><input id="q" placeholder="Search Redmi phone model..."><button>Search</button></form></div>
-<nav><a href="#top">Home</a><a href="#catalog">All Redmi Phones</a><a href="https://www.mi.com/in/product-list/redmi/" target="_blank" rel="noopener">Official Xiaomi Catalogue ↗</a></nav></header>
-<main id="top"><section class="hero"><h1>Explore Redmi Smartphones</h1><p>Browse Redmi models, compare reference prices and configurations, then check the official Xiaomi page for the latest details.</p></section>
-<div class="disclaimer"><b>Catalogue information:</b> Prices below were collected from Xiaomi India's official store listing on 17 December 2026. Prices, offers, stock and variants can change. Specifications are summarized where verified; use the official product page for complete, up-to-date specifications. This is an independent catalogue, not the official Xiaomi store.</div>
-<section id="catalog"><h2>Shop Redmi phones</h2><div class="series" id="series"></div>
-<div class="filters"><input id="search" placeholder="Search model or feature"><select id="net"><option value="">All networks</option><option>5G</option><option>4G</option></select><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A to Z</option></select></div>
-<div class="count" id="count"></div><div class="grid" id="grid"></div></section></main>
-<footer>REDMI STORE · Independent product catalogue · <a href="https://www.mi.com/in/product-list/redmi/" target="_blank" rel="noopener">Verify current models and prices on Xiaomi India</a><br><br>REDMI and Xiaomi are trademarks of their respective owners.</footer>
-<script>
-const PRODUCTS = [{"name": "Redmi Note 15 Pro+ 5G", "series": "Note", "price": 39999, "mrp": 49999, "variant": "8GB + 256GB", "more": "12GB + 256GB; 12GB + 512GB", "network": "5G", "specs": "200MP main camera; 1/1.4-inch sensor; OIS; 8MP ultra-wide; 6580mAh battery; 100W charging; IP66/IP68/IP69/IP69K; AMOLED display.", "url": "https://www.mi.com/in/product/redmi-note-15-pro-plus-5g/"}, {"name": "REDMI Note 17 Pro 5G", "series": "Note", "price": 40999, "mrp": 49999, "variant": "8GB + 128GB", "more": "8GB + 256GB; 12GB + 256GB", "network": "5G", "specs": "Official listing model; open Xiaomi page for complete specifications and current variants.", "url": "https://www.mi.com/in/product/redmi-note-17-pro-5g/"}, {"name": "Redmi 15A 5G", "series": "Number", "price": 18499, "mrp": 27999, "variant": "4GB + 64GB", "more": "4GB + 128GB; 6GB + 128GB", "network": "5G", "specs": "6300mAh typical battery; see Xiaomi product page for full specifications.", "url": "https://www.mi.com/in/product/redmi-15a-5g/"}, {"name": "REDMI 17 5G", "series": "Number", "price": 25999, "mrp": 39999, "variant": "6GB + 128GB", "more": "8GB + 128GB", "network": "5G", "specs": "Snapdragon 4 Gen 5; 6.9-inch display; 120Hz; 50MP rear camera; 7900mAh battery; 45W charging.", "url": "https://www.mi.com/in/product/redmi-17-5g/"}, {"name": "REDMI Turbo 5", "series": "Turbo", "price": 43999, "mrp": 54999, "variant": "8GB + 256GB", "more": "12GB + 256GB", "network": "5G", "specs": "Dimensity 8500-Ultra; 1.5K 120Hz AMOLED; 7540mAh battery; 100W charging; 50MP OIS camera; IP66/IP68/IP69/IP69K.", "url": "https://www.mi.com/in/product/redmi-turbo-5/"}, {"name": "REDMI Note 17 Pro Max 5G", "series": "Note", "price": 52999, "mrp": 69999, "variant": "8GB + 256GB", "more": "12GB + 256GB; 12GB + 512GB", "network": "5G", "specs": "10000mAh battery; 100W fast charging; IP69K; see official page for full details.", "url": "https://www.mi.com/in/product/redmi-note-17-pro-max-5g/"}, {"name": "REDMI Note 17 5G", "series": "Note", "price": 30999, "mrp": 39999, "variant": "6GB + 128GB", "more": "8GB + 128GB", "network": "5G", "specs": "17.75cm AMOLED display; 120Hz; 50MP rear camera; 8000mAh battery; 45W charging.", "url": "https://www.mi.com/in/product/redmi-note-17-5g/"}, {"name": "Redmi Note 15 Pro 5G", "series": "Note", "price": 31999, "mrp": 43999, "variant": "8GB + 128GB", "more": "8GB + 256GB", "network": "5G", "specs": "Dimensity 7400-Ultra; 6.83-inch 1.5K AMOLED 120Hz; 200MP OIS + 8MP ultra-wide; 6580mAh; 45W; IP66/IP68/IP69/IP69K.", "url": "https://www.mi.com/in/product/redmi-note-15-pro-5g/"}, {"name": "REDMI 17C 5G", "series": "Number", "price": 21999, "mrp": 39999, "variant": "4GB + 128GB", "more": "6GB + 128GB", "network": "5G", "specs": "Dimensity 6300; 6.9-inch 120Hz display; 50MP rear camera; 6000mAh battery; 33W charging.", "url": "https://www.mi.com/in/product/redmi-17c-5g/"}, {"name": "Redmi A7 Pro", "series": "A", "price": 15999, "mrp": 26999, "variant": "4GB + 64GB", "more": "4GB + 128GB", "network": "4G", "specs": "6.9-inch 120Hz display; 6300mAh battery; 32MP dual AI camera; IP52; 15W charging.", "url": "https://www.mi.com/in/product/redmi-a7-pro/"}, {"name": "Redmi A7", "series": "A", "price": 14999, "mrp": 25999, "variant": "3GB + 64GB", "more": "Check official listing", "network": "4G", "specs": "Official listing shows 3GB + 64GB; check Xiaomi page for complete specs and colour availability.", "url": "https://www.mi.com/in/product/redmi-a7/"}, {"name": "Redmi Note 15 5G", "series": "Note", "price": 28999, "mrp": 36999, "variant": "8GB + 128GB", "more": "Check official listing", "network": "5G", "specs": "5520mAh battery; 45W Turbo Charging; in-screen fingerprint; dual speakers; Dolby Atmos.", "url": "https://www.mi.com/in/product/redmi-note-15-5g/"}, {"name": "Redmi 15C 5G", "series": "Number", "price": 18499, "mrp": 29999, "variant": "4GB + 128GB", "more": "6GB + 128GB; 8GB + 128GB", "network": "5G", "specs": "Dimensity 6300; 6.9-inch 120Hz display; 6000mAh battery; 50MP AI dual camera; 33W charging; IP64.", "url": "https://www.mi.com/in/product/redmi-15c-5g/"}, {"name": "Redmi 15 5G", "series": "Number", "price": 21499, "mrp": 32999, "variant": "6GB + 128GB", "more": "8GB + 128GB", "network": "5G", "specs": "7900mAh battery; 45W charging; 6.9-inch 120Hz display; Snapdragon platform; check official page for full details.", "url": "https://www.mi.com/in/product/redmi-15-5g/"}, {"name": "Redmi Note 14 SE 5G", "series": "Note", "price": 19999, "mrp": null, "variant": "6GB + 128GB", "more": "Check official listing", "network": "5G", "specs": "Official store listing; verify current specifications, stock and price before ordering.", "url": "https://www.mi.com/in/product/redmi-note-14-se-5g/"}, {"name": "Redmi A5", "series": "A", "price": 8499, "mrp": 8999, "variant": "3GB + 64GB", "more": "4GB + 128GB", "network": "4G", "specs": "Official store listing; verify current specifications, stock and price before ordering.", "url": "https://www.mi.com/in/product/redmi-a5/"}, {"name": "Redmi 14C 5G", "series": "Number", "price": 9499, "mrp": 12999, "variant": "4GB + 64GB", "more": "4GB + 128GB; 6GB + 128GB", "network": "5G", "specs": "Official store listing; verify current specifications, stock and price before ordering.", "url": "https://www.mi.com/in/product/redmi-14c-5g/"}, {"name": "Redmi Note 14 Pro+ 5G", "series": "Note", "price": 28999, "mrp": 34999, "variant": "8GB + 128GB", "more": "8GB + 256GB; 12GB + 512GB", "network": "5G", "specs": "200MP main camera family; 120Hz curved AMOLED; verify exact regional variant and specs on Xiaomi page.", "url": "https://www.mi.com/in/product/redmi-note-14-pro-plus-5g/"}, {"name": "Redmi Note 14 Pro 5G", "series": "Note", "price": 23999, "mrp": 28999, "variant": "8GB + 128GB", "more": "8GB + 256GB", "network": "5G", "specs": "Dimensity 7300-Ultra; 50MP Sony LYT-600 OIS; 120Hz curved AMOLED; 5400mAh battery; 45W charging; IP68.", "url": "https://www.mi.com/in/product/redmi-note-14-pro-5g/"}, {"name": "Redmi Note 14 5G", "series": "Note", "price": 15999, "mrp": 21999, "variant": "6GB + 128GB", "more": "8GB + 128GB; 8GB + 256GB", "network": "5G", "specs": "Listed on Xiaomi India official promotional store page; check current product page for complete specs.", "url": "https://www.mi.com/in/product/redmi-note-14-5g/"}];
-const grid=document.getElementById('grid'),count=document.getElementById('count');
-let activeSeries='';
-const fmt=n=>'₹'+Number(n).toLocaleString('en-IN');
+
 function draw(){
- const q=(document.getElementById('search').value||document.getElementById('q').value).toLowerCase().trim();
- const net=document.getElementById('net').value,sort=document.getElementById('sort').value;
- let rows=PRODUCTS.filter(p=>(!activeSeries||p.series===activeSeries)&&(!net||p.network===net)&&(!q||(p.name+' '+p.specs+' '+p.series).toLowerCase().includes(q)));
- if(sort==='low')rows.sort((a,b)=>a.price-b.price);if(sort==='high')rows.sort((a,b)=>b.price-a.price);if(sort==='az')rows.sort((a,b)=>a.name.localeCompare(b.name));
- count.textContent=rows.length+' Redmi models shown';
- grid.innerHTML=rows.length?rows.map(p=>`<article class="card"><div class="visual"><span class="tag">${p.network} · ${p.series} series</span><div class="phone"></div></div><div class="body"><h3>${p.name}</h3><div class="meta">Xiaomi India catalogue reference</div><div class="price">${fmt(p.price)} ${p.mrp?`<span class="mrp">${fmt(p.mrp)}</span>`:''}</div><div class="variant"><b>Listed configuration:</b> ${p.variant}<br><b>Other listed options:</b> ${p.more}</div><div class="spec">${p.specs}</div><div class="actions"><a class="official" href="${p.url}" target="_blank" rel="noopener">Official details ↗</a><a class="details" href="${p.url}" target="_blank" rel="noopener">Variants</a></div></div></article>`).join(''):'<div class="empty">No matching Redmi phones. Clear the series or search filters.</div>';
+  const q=(document.getElementById('search').value||
+    document.getElementById('q').value).toLowerCase().trim();
+
+  const net=document.getElementById('net').value;
+  const sort=document.getElementById('sort').value;
+
+  let rows=PRODUCTS.filter(p=>
+    (!activeSeries||p.series===activeSeries)&&
+    (!net||p.network===net)&&
+    (!q||(p.name+' '+p.specs+' '+p.series).toLowerCase().includes(q))
+  );
+
+  if(sort==='low') rows.sort((a,b)=>a.price-b.price);
+  if(sort==='high') rows.sort((a,b)=>b.price-a.price);
+  if(sort==='az') rows.sort((a,b)=>a.name.localeCompare(b.name));
+
+  count.textContent=rows.length+' Redmi models shown';
+
+  grid.innerHTML=rows.length ? rows.map(p=>`
+    <article class="card">
+      <div class="visual">
+        <span class="tag">${p.network} · ${p.series} series</span>
+        <div class="phone"></div>
+      </div>
+
+      <div class="body">
+        <h3>${p.name}</h3>
+        <div class="meta">Redmi smartphone catalogue</div>
+        <div class="price">${fmt(p.price)}
+          ${p.mrp?`<span class="mrp">${fmt(p.mrp)}</span>`:''}
+        </div>
+
+        <div class="variant">
+          <b>RAM / Storage:</b> ${p.variant}
+        </div>
+
+        <div class="spec">${p.specs}</div>
+
+        <div class="actions">
+          <button class="btn" onclick="openCatalog('${PRODUCTS.indexOf(p)}')">
+            Full Catalogue
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join('') :
+  '<div class="empty">No matching Redmi phones found.</div>';
 }
-const seriesNames=['All','Note','Number','A','Turbo'];
-document.getElementById('series').innerHTML=seriesNames.map(s=>`<button data-s="${s==='All'?'':s}" class="${s==='All'?'active':''}">${s==='All'?'All series':'Redmi '+s}</button>`).join('');
-document.getElementById('series').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;activeSeries=b.dataset.s;document.querySelectorAll('#series button').forEach(x=>x.classList.toggle('active',x===b));draw()});
-['search','net','sort'].forEach(id=>document.getElementById(id).addEventListener('input',draw));
-document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('search').value=document.getElementById('q').value;draw();document.getElementById('catalog').scrollIntoView()});
-draw();
-</script></body></html>
+
+function openCatalog(index){
+  const p=PRODUCTS[Number(index)];
+  if(!p) return;
+
+  document.getElementById('detailTitle').textContent=p.name;
+
+  document.getElementById('detailContent').innerHTML=`
+    <div class="visual" style="height:230px">
+      <div class="phone"></div>
+    </div>
+
+    <h2>${p.name}</h2>
+    <div class="catalog-price">${fmt(p.price)}</div>
+    <p>Reference listed price. Verify current pricing and availability.</p>
+
+    <div class="catalog-section">
+      <h3>Basic Information</h3>
+      <table class="catalog-table">
+        <tr><td>Model</td><td>${p.name}</td></tr>
+        <tr><td>Series</td><td>${p.series}</td></tr>
+        <tr><td>Network</td><td>${p.network}</td></tr>
+        <tr><td>Listed RAM / Storage</td><td>${p.variant}</td></tr>
+        <tr><td>Other configurations</td><td>${p.more}</td></tr>
+      </table>
+    </div>
+
+    <div class="catalog-section">
+      <h3>Technical Specifications</h3>
+      <p>${p.specs}</p>
+      <p>Additional specifications have not yet been verified for this listing.</p>
+    </div>
+
+    <div class="catalog-section">
+      <h3>Price Information</h3>
+      <table class="catalog-table">
+        <tr><td>Reference price</td><td>${fmt(p.price)}</td></tr>
+        <tr><td>Reference MRP</td><td>${p.mrp?fmt(p.mrp):'Not listed'}</td></tr>
+      </table>
+    </div>
+
+    <div class="catalog-section">
+      <h3>About this catalogue</h3>
+      <p>This is an independent Redmi information catalogue.
+      Prices, colours, configurations and specifications should be
+      checked against current manufacturer information.</p>
+    </div>
+  `;
+
+  document.getElementById('catalogModal').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+
+function closeCatalog(){
+  document.getElementById('catalogModal').classList.remove('show');
+  document.body.style.overflow='';
+}
