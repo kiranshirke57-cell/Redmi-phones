@@ -1,289 +1,67 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Redmi smartphones, compare variants and request an order online.">
-  <meta name="theme-color" content="#e2231a">
-  <title>Redmi Mobile Store | Explore Redmi Smartphones</title>
-  <style>
-
-    :root{--red:#e2231a;--red2:#b91510;--ink:#171717;--muted:#707070;--line:#ececec;--bg:#f7f7f7;--white:#fff;--radius:18px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
-    a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
-    .topline{background:#171717;color:#fff;text-align:center;padding:8px 12px;font-size:12px;letter-spacing:.2px}
-    .header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 16px #0000000b}
-    .headin{max-width:1200px;margin:auto;display:flex;align-items:center;gap:22px;padding:15px 20px}
-    .brand{font-size:24px;font-weight:900;letter-spacing:-1px;color:var(--red);white-space:nowrap}.brand span{color:#222}
-    .search{flex:1;display:flex;background:#f4f4f4;border:1px solid #eee;border-radius:30px;overflow:hidden}
-    .search input{border:0;background:transparent;padding:12px 16px;outline:0;width:100%;min-width:0}
-    .search button{border:0;background:var(--red);color:#fff;padding:0 20px;font-weight:700}
-    .head-actions{display:flex;gap:10px;align-items:center}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:25px;padding:10px 14px;font-weight:700}
-    .cartcount{display:inline-grid;place-items:center;background:var(--red);color:#fff;border-radius:20px;min-width:20px;height:20px;font-size:11px;margin-left:4px}
-    .nav{border-top:1px solid #f3f3f3}.navin{max-width:1200px;margin:auto;padding:0 20px;display:flex;gap:24px;overflow:auto;white-space:nowrap}
-    .nav a{padding:12px 0;font-size:13px;color:#444;font-weight:700}.nav a:hover{color:var(--red)}
-    .wrap{max-width:1200px;margin:26px auto;padding:0 20px}
-    .hero{background:linear-gradient(115deg,#1b1b1b,#3b1715 65%,#a91b16);border-radius:26px;color:#fff;padding:52px 48px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;overflow:hidden;min-height:300px}
-    .eyebrow{color:#ffb8b3;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-    .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-2px;margin:12px 0}.hero p{color:#e8dada;max-width:490px;margin:0 0 24px}
-    .primary{border:0;background:var(--red);color:#fff;border-radius:30px;padding:13px 22px;font-weight:800;display:inline-block}.primary:hover{background:var(--red2)}
-    .heroart{font-size:130px;text-align:center;filter:drop-shadow(0 20px 18px #0008);transform:rotate(-10deg)}
-    .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 34px}.trust div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-size:13px;font-weight:700}
-    .sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:34px 0 16px}.sectionhead h2{font-size:25px;letter-spacing:-.7px;margin:0}.sectionhead p{color:var(--muted);margin:4px 0 0;font-size:13px}
-    .series{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.series button{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 8px;font-weight:800}.series button:hover,.series button.active{border-color:var(--red);color:var(--red);box-shadow:0 6px 18px #e2231a12}
-    .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 13px;outline-color:var(--red)}
-    .toolbar input{flex:1;min-width:180px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-    .product{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0000000c}
-    .product-img{height:205px;background:linear-gradient(145deg,#fafafa,#f0f0f0);display:grid;place-items:center;position:relative;padding:14px}
-    .product-img img{max-width:100%;max-height:180px;object-fit:contain}.phone-placeholder{font-size:92px;filter:drop-shadow(0 12px 8px #0002)}
-    .tag{position:absolute;top:12px;left:12px;background:#fff0ef;color:var(--red);font-size:10px;font-weight:900;padding:6px 9px;border-radius:20px}
-    .product-body{padding:16px;display:flex;flex-direction:column;flex:1}.product h3{margin:0 0 6px;font-size:16px}.muted{color:var(--muted);font-size:12px}.price{font-size:20px;font-weight:900;margin:10px 0 2px}.oldprice{font-size:12px;color:#999;text-decoration:line-through;margin-left:6px;font-weight:400}
-    .product-actions{display:flex;gap:8px;margin-top:auto;padding-top:12px}.product-actions button{flex:1;border-radius:22px;padding:10px 8px;font-size:12px;font-weight:800}
-    .outline{background:#fff;border:1px solid #ddd}.outline:hover{border-color:var(--red);color:var(--red)}
-    .product-actions .primary{padding:10px 8px}
-    .empty{background:#fff;border:1px dashed #ddd;border-radius:16px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
-    .promo{margin:35px 0;background:#fff;border-radius:20px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid var(--line)}
-    .promo h2{margin:0 0 5px}.promo p{margin:0;color:var(--muted)}
-    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.review{background:#fff;border:1px solid var(--line);padding:18px;border-radius:16px}.stars{color:#f2a900;letter-spacing:2px}
-    .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:9px 0}.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--muted);margin-bottom:0}
-    footer{background:#171717;color:#fff;margin-top:55px;padding:40px 20px}.footin{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.footin p,.footin a{color:#bbb;font-size:13px}.footin h3{margin-top:0}.copyright{border-top:1px solid #333;margin:25px auto 0;padding-top:18px;max-width:1200px;color:#999;font-size:12px}
-    .modal{display:none;position:fixed;inset:0;background:#0009;z-index:50;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modalbox{background:#fff;border-radius:20px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:24px;position:relative}.close{position:absolute;right:16px;top:12px;border:0;background:#f2f2f2;border-radius:50%;width:34px;height:34px;font-size:20px}
-    .detailgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px}.detailphoto{background:#f5f5f5;border-radius:16px;min-height:260px;display:grid;place-items:center}.detailphoto img{max-width:100%;max-height:300px;object-fit:contain}.detailphoto .phone-placeholder{font-size:120px}
-    .field{margin:14px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.choices{display:flex;flex-wrap:wrap;gap:7px}.choice{border:1px solid #ddd;background:#fff;border-radius:9px;padding:8px 12px;font-size:12px}.choice.selected{border:1.5px solid var(--red);color:var(--red);background:#fff8f7}.swatch{width:25px;height:25px;border-radius:50%;border:2px solid #ddd;padding:0}.swatch.selected{outline:2px solid var(--red);outline-offset:2px}
-    .specs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.spec{background:#f7f7f7;padding:10px;border-radius:9px;font-size:12px}.spec b{display:block;color:#777;font-size:10px;text-transform:uppercase}
-    .cartline{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}.cartline small{display:block;color:#777}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid #ddd;background:#fff;border-radius:7px;width:27px;height:27px}
-    .totalrow{display:flex;justify-content:space-between;padding:8px 0}.checkoutgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkoutgrid input,.checkoutgrid textarea,.checkoutgrid select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px}.checkoutgrid .full{grid-column:1/-1}
-    .notice{font-size:11px;color:#777;background:#f7f7f7;border-radius:10px;padding:12px;margin-top:12px}
-    @media(max-width:900px){.products{grid-template-columns:repeat(3,1fr)}.series{grid-template-columns:repeat(3,1fr)}.hero{padding:38px 30px}.heroart{font-size:100px}}
-    @media(max-width:640px){.headin{padding:12px;gap:10px;flex-wrap:wrap}.brand{font-size:21px}.search{order:3;flex-basis:100%}.head-actions{margin-left:auto}.navin{padding:0 12px;gap:18px}.wrap{padding:0 13px;margin:17px auto}.hero{grid-template-columns:1fr;padding:30px 23px;min-height:0}.heroart{display:none}.trust{grid-template-columns:repeat(2,1fr);gap:8px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-img{height:155px}.phone-placeholder{font-size:72px}.product-body{padding:12px}.product h3{font-size:14px}.price{font-size:17px}.product-actions{flex-direction:column}.series{grid-template-columns:repeat(3,1fr);gap:8px}.series button{padding:14px 4px;font-size:12px}.sectionhead h2{font-size:21px}.reviews{grid-template-columns:1fr}.promo{align-items:flex-start;flex-direction:column}.footin{grid-template-columns:1fr}.detailgrid{grid-template-columns:1fr}.detailphoto{min-height:190px}.checkoutgrid{grid-template-columns:1fr}.checkoutgrid .full{grid-column:auto}.cartline{grid-template-columns:1fr auto}.cartline .qty{grid-column:1}.cartline strong{grid-column:2;grid-row:1/3}.modalbox{padding:20px 16px}}
-  
-  </style>
-</head>
-
-  <div class='topline'>REDMI MOBILE STORE · Your next smartphone starts here · India</div>
-  <header class='header'>
-    <div class='headin'>
-      <a class='brand' href='/'>REDMI <span>STORE</span></a>
-      <form class='search' id='headerSearch'><input id='globalSearch' placeholder='Search Redmi smartphones...' type='search'/><button type='submit'>Search</button></form>
-      <div class='head-actions'><button class='iconbtn' id='cartOpen'>Cart <span class='cartcount' id='cartCount'>0</span></button></div>
-    </div>
-    <nav class='nav'><div class='navin'>
-      <a href='#home'>Home</a><a href='#products'>All Phones</a><a href='#series'>Shop by Series</a><a href='#offers'>Offers</a><a href='#reviews'>Reviews</a><a href='#faq'>Help</a>
-    </div></nav>
-  </header>
-
-  <main class='wrap' id='home'>
-    <section class='hero'>
-      <div><div class='eyebrow'>Technology made accessible</div><h1>Discover Your Next Redmi Smartphone.</h1><p>Explore the Redmi range, compare features and choose the RAM, storage and colour that fit your needs.</p><a class='primary' href='#products'>Explore smartphones</a></div>
-      <div class='heroart' aria-hidden='true'>📱</div>
-    </section>
-    <section class='trust'>
-      <div>✓ Carefully listed products</div><div>↔ Compare configurations</div><div>🔒 Secure checkout integrations</div><div>💬 WhatsApp assistance</div>
-    </section>
-
-    <section id='series'>
-      <div class='sectionhead'><div><h2>Shop by series</h2><p>Find the Redmi range you're looking for.</p></div></div>
-      <div class='series' id='seriesButtons'>
-        <button data-series='Note'>Redmi Note</button><button data-series='Number'>Redmi Number</button><button data-series='A'>Redmi A</button><button data-series='C'>Redmi C</button><button data-series='K'>Redmi K</button><button data-series='Turbo'>Redmi Turbo</button>
-      </div>
-    </section>
-
-    <section id='products'>
-      <div class='sectionhead'><div><h2>Explore Redmi smartphones</h2><p>Choose a model and configure your preferred variant.</p></div><span class='muted' id='resultCount'></span></div>
-      <div class='toolbar'>
-        <input id='catalogSearch' type='search' placeholder='Search model or feature...'/>
-        <select id='ramFilter'><option value=''>All RAM</option><option>4GB</option><option>6GB</option><option>8GB</option><option>12GB</option><option>16GB</option></select>
-        <select id='storageFilter'><option value=''>All storage</option><option>64GB</option><option>128GB</option><option>256GB</option><option>512GB</option><option>1TB</option></select>
-        <select id='networkFilter'><option value=''>4G &amp; 5G</option><option>4G</option><option>5G</option></select>
-        <select id='sortFilter'><option value='featured'>Featured</option><option value='low'>Price: Low to High</option><option value='high'>Price: High to Low</option><option value='name'>Name: A to Z</option></select>
-      </div>
-      <div class='products' id='productGrid'><div class='empty'>Loading product catalogue...</div></div>
-    </section>
-
-    <section class='promo' id='offers'><div><h2>Find the right Redmi for you</h2><p>Compare configurations and ask us about current offers and availability.</p></div><a class='primary' href='#products'>Shop now</a></section>
-
-    <section id='reviews'>
-      <div class='sectionhead'><div><h2>Customer feedback</h2><p>Replace these sample reviews with genuine customer feedback.</p></div></div>
-      <div class='reviews'>
-        <div class='review'><div class='stars'>★★★★★</div><p>“Easy to browse the phone options and compare storage variants.”</p><b>Store visitor</b></div>
-        <div class='review'><div class='stars'>★★★★★</div><p>“The product details made it simple to shortlist a phone.”</p><b>Store visitor</b></div>
-        <div class='review'><div class='stars'>★★★★★</div><p>“Quick assistance through WhatsApp.”</p><b>Store visitor</b></div>
-      </div>
-    </section>
-    <section class='faq' id='faq'>
-      <div class='sectionhead'><div><h2>Frequently asked questions</h2><p>Helpful information before placing an order.</p></div></div>
-      <details><summary>Are all listed phones available?</summary><p>Availability can change. Please confirm current stock with the store before payment.</p></details>
-      <details><summary>Can I choose RAM, storage and colour?</summary><p>Yes. Open a product and select from the variants entered in the product catalogue.</p></details>
-      <details><summary>How do I place an order?</summary><p>Add a configured phone to your cart, continue to checkout and submit the order through WhatsApp.</p></details>
-      <details><summary>Can I pay online?</summary><p>Online payment is not enabled by this starter theme. Connect a trusted payment gateway and configure its checkout flow before accepting online payments.</p></details>
-    </section>
-  </main>
-
-  <footer>
-    <div class='footin'>
-      <div><h3 class='brand'>REDMI <span style='color:#fff'>STORE</span></h3><p>An independent smartphone catalogue and ordering website. Product names and trademarks belong to their respective owners. This store is not the official Xiaomi website unless separately authorized.</p></div>
-      <div><h3>Quick links</h3><p><a href='#products'>All smartphones</a></p><p><a href='#series'>Shop by series</a></p><p><a href='#faq'>FAQs</a></p></div>
-      <div><h3>Customer support</h3><p><a href='mailto:YOUR-EMAIL@example.com'>Email us</a></p><p><a href='#' id='footerWhatsApp'>WhatsApp support</a></p><p>Shipping, returns and warranty: confirm with the seller before ordering.</p></div>
-    </div>
-    <div class='copyright'>© <span id='year'></span> Redmi Mobile Store. All rights reserved. Prices and specifications must be verified before publishing.</div>
-  </footer>
-
-  <div class='modal' id='productModal' role='dialog' aria-modal='true' aria-label='Product details'><div class='modalbox'><button class='close' data-close='productModal' aria-label='Close'>×</button><div id='productDetail'></div></div></div>
-  <div class='modal' id='cartModal' role='dialog' aria-modal='true' aria-label='Shopping cart'><div class='modalbox'><button class='close' data-close='cartModal' aria-label='Close'>×</button><h2>Your shopping cart</h2><div id='cartContents'></div></div></div>
-  <div class='modal' id='checkoutModal' role='dialog' aria-modal='true' aria-label='Checkout'><div class='modalbox'><button class='close' data-close='checkoutModal' aria-label='Close'>×</button><h2>Delivery details</h2><p class='muted'>Submit your order request through WhatsApp. No payment is collected by this page.</p>
-    <form id='checkoutForm' class='checkoutgrid'>
-      <input required name='name' placeholder='Full name'/>
-      <input required name='phone' inputmode='tel' pattern='[0-9 +()-]{10,16}' placeholder='Mobile number'/>
-      <input name='email' type='email' placeholder='Email address'/>
-      <input required name='pincode' inputmode='numeric' pattern='[0-9]{6}' placeholder='6-digit PIN code'/>
-      <input required name='city' placeholder='City'/>
-      <input required name='state' placeholder='State'/>
-      <textarea class='full' required name='address' rows='3' placeholder='Full delivery address'></textarea>
-      <button class='primary full' type='submit'>Send order on WhatsApp</button>
-    </form>
-    <div class='notice'>Please verify seller identity, final price, stock, shipping charges, return terms and warranty before making any payment.</div>
-  </div></div>
-
-  <script type='text/javascript'>
-  //<![CDATA[
-  /*
-    SETUP BEFORE PUBLISHING:
-    1. Replace STORE_WHATSAPP with your WhatsApp number including country code, digits only (India example: 919876543210).
-    2. Replace sample catalogue items below with your verified models, current prices, images and available variants.
-    3. Product images should be direct HTTPS image URLs.
-    4. This theme sends order requests to WhatsApp; it does not process payments or manage live stock.
-  */
-  const STORE_WHATSAPP = "91XXXXXXXXXX";
-  const PRODUCTS = [
-    {
-      id:"redmi-example-1", name:"Redmi smartphone — add your model", series:"Note",
-      badge:"Catalogue example", network:"5G", popularity:1, newest:1,
-      image:"", description:"Replace this example with a verified Redmi model and its official product information.",
-      specs:{Display:"Add verified display details",Processor:"Add verified processor",RearCamera:"Add verified camera details",FrontCamera:"Add verified front camera",Battery:"Add verified battery",Charging:"Add verified charging",OS:"Add verified OS",RefreshRate:"Add verified refresh rate",Fingerprint:"Add verified sensor",Protection:"Add verified IP rating",Warranty:"Confirm seller warranty"},
-      variants:[
-        {ram:"6GB",storage:"128GB",color:"Black",hex:"#222222",price:0,stock:false},
-        {ram:"8GB",storage:"256GB",color:"Blue",hex:"#3569b4",price:0,stock:false}
-      ]
-    },
-    {
-      id:"redmi-example-2", name:"Redmi smartphone — add your model", series:"A",
-      badge:"Catalogue example", network:"4G", popularity:2, newest:2,
-      image:"", description:"Replace this example with a verified Redmi model and its official product information.",
-      specs:{Display:"Add verified display details",Processor:"Add verified processor",RearCamera:"Add verified camera details",FrontCamera:"Add verified front camera",Battery:"Add verified battery",Charging:"Add verified charging",OS:"Add verified OS",RefreshRate:"Add verified refresh rate",Fingerprint:"Add verified sensor",Protection:"Add verified IP rating",Warranty:"Confirm seller warranty"},
-      variants:[
-        {ram:"4GB",storage:"64GB",color:"Black",hex:"#222222",price:0,stock:false},
-        {ram:"4GB",storage:"128GB",color:"Green",hex:"#478d67",price:0,stock:false}
-      ]
-    },
-    {
-      id:"redmi-example-3", name:"Redmi smartphone — add your model", series:"C",
-      badge:"Catalogue example", network:"4G", popularity:3, newest:3,
-      image:"", description:"Replace this example with a verified Redmi model and its official product information.",
-      specs:{Display:"Add verified display details",Processor:"Add verified processor",RearCamera:"Add verified camera details",FrontCamera:"Add verified front camera",Battery:"Add verified battery",Charging:"Add verified charging",OS:"Add verified OS",RefreshRate:"Add verified refresh rate",Fingerprint:"Add verified sensor",Protection:"Add verified IP rating",Warranty:"Confirm seller warranty"},
-      variants:[
-        {ram:"4GB",storage:"128GB",color:"Blue",hex:"#3569b4",price:0,stock:false}
-      ]
-    }
-  ];
-
-  const money = n => "₹" + Number(n||0).toLocaleString("en-IN");
-  const byId = id => document.getElementById(id);
-  let cart = [];
-  try { cart = JSON.parse(localStorage.getItem("redmiStoreCart") || "[]"); if(!Array.isArray(cart)) cart=[]; } catch(e){cart=[];}
-  let activeProduct = null, selectedVariant = null, selectedSeries = "";
-
-  function saveCart(){localStorage.setItem("redmiStoreCart",JSON.stringify(cart));updateCartCount();}
-  function updateCartCount(){byId("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);}
-  function availableVariants(p){return (p.variants||[]).filter(v=>v.stock && Number(v.price)>0);}
-  function productPrice(p){let a=availableVariants(p).map(v=>Number(v.price));return a.length?Math.min(...a):null;}
-  function renderProducts(){
-    const q=(byId("catalogSearch").value||"").toLowerCase().trim(),ram=byId("ramFilter").value,storage=byId("storageFilter").value,network=byId("networkFilter").value,sort=byId("sortFilter").value;
-    let list=PRODUCTS.filter(p=>{
-      const text=[p.name,p.series,p.network,p.description].join(" ").toLowerCase();
-      return (!q||text.includes(q))&&(!selectedSeries||p.series===selectedSeries)&&(!network||p.network===network)&&
-        (!ram||(p.variants||[]).some(v=>v.ram===ram&&v.stock))&&(!storage||(p.variants||[]).some(v=>v.storage===storage&&v.stock));
-    });
-    if(sort==="low")list.sort((a,b)=>(productPrice(a)??Infinity)-(productPrice(b)??Infinity));
-    if(sort==="high")list.sort((a,b)=>(productPrice(b)??-1)-(productPrice(a)??-1));
-    if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
-    if(sort==="featured")list.sort((a,b)=>(a.popularity||99)-(b.popularity||99));
-    byId("resultCount").textContent=list.length+" models";
-    byId("productGrid").innerHTML=list.length?list.map(p=>{
-      const price=productPrice(p),img=p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"/>`:'<div class="phone-placeholder">📱</div>';
-      return `<article class="product"><div class="product-img"><span class="tag">${esc(p.badge||p.series+" Series")}</span>${img}</div><div class="product-body"><h3>${esc(p.name)}</h3><div class="muted">${esc(p.network||"")} · ${availableVariants(p).length?availableVariants(p).length+" available variants":"Availability to be confirmed"}</div><div class="price">${price?money(price):"Price to be confirmed"}</div><div class="muted">Starting price · Subject to selected variant</div><div class="product-actions"><button class="outline" onclick="openProduct('${p.id}')">View details</button><button class="primary" onclick="openProduct('${p.id}')">Choose</button></div></div></article>`;
-    }).join(""):'<div class="empty">No matching phones found. Try changing your search or filters.</div>';
-  }
-  function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-  function openProduct(id){
-    activeProduct=PRODUCTS.find(p=>p.id===id);if(!activeProduct)return;
-    selectedVariant=availableVariants(activeProduct)[0]||null;
-    renderProductDetail();byId("productModal").classList.add("show");
-  }
-  function renderProductDetail(){
-    const p=activeProduct, v=selectedVariant, image=p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}"/>`:'<div class="phone-placeholder">📱</div>';
-    const rams=[...new Set((p.variants||[]).filter(x=>x.stock&&x.price>0).map(x=>x.ram))],stores=[...new Set((p.variants||[]).filter(x=>x.stock&&x.price>0).map(x=>x.storage))];
-    const colors=[...new Map((p.variants||[]).filter(x=>x.stock&&x.price>0).map(x=>[x.color,x])).values()];
-    const specs=Object.entries(p.specs||{}).map(([k,val])=>`<div class="spec"><b>${esc(k)}</b>${esc(val)}</div>`).join("");
-    byId("productDetail").innerHTML=`<div class="detailgrid"><div class="detailphoto">${image}</div><div><div class="muted">${esc(p.series)} Series · ${esc(p.network||"")}</div><h2 style="margin:5px 0">${esc(p.name)}</h2><p class="muted">${esc(p.description||"")}</p><div class="price" id="variantPrice">${v?money(v.price):"No purchasable variant configured"}</div>
-      <div class="field"><label>RAM</label><div class="choices">${rams.map(x=>`<button class="choice ${v&&v.ram===x?"selected":""}" onclick="chooseVariant('ram','${esc(x)}')">${esc(x)}</button>`).join("")||'<span class="muted">No available RAM options</span>'}</div></div>
-      <div class="field"><label>STORAGE (ROM)</label><div class="choices">${stores.map(x=>`<button class="choice ${v&&v.storage===x?"selected":""}" onclick="chooseVariant('storage','${esc(x)}')">${esc(x)}</button>`).join("")||'<span class="muted">No available storage options</span>'}</div></div>
-      <div class="field"><label>COLOUR</label><div class="choices">${colors.map(x=>`<button title="${esc(x.color)}" aria-label="${esc(x.color)}" class="swatch ${v&&v.color===x.color?"selected":""}" style="background:${esc(x.hex||"#aaa")}" onclick="chooseVariant('color','${esc(x.color)}')"></button>`).join("")||'<span class="muted">No available colours</span>'}</div><div class="muted" id="colourName">${v?esc(v.color):""}</div></div>
-      <div class="muted" id="stockStatus">${v?"Available variant":"Please contact the store to confirm a variant."}</div>
-      <div class="product-actions"><button class="primary" ${v?"":"disabled"} onclick="addToCart()">Add to cart</button><button class="outline" ${v?"":"disabled"} onclick="addToCart(true)">Buy now</button></div></div></div>
-      <div class="sectionhead"><div><h3>Specifications</h3></div></div><div class="specs">${specs||"Specifications will be updated."}</div>`;
-  }
-  function chooseVariant(kind,value){
-    const p=activeProduct;if(!p)return;
-    const candidates=availableVariants(p).filter(v=>v[kind]===value);
-    if(!candidates.length)return;
-    let next=candidates.find(v=>(!selectedVariant||(["ram","storage","color"].every(k=>k===kind||v[k]===selectedVariant[k]))))||candidates[0];
-    selectedVariant=next;renderProductDetail();
-  }
-  function addToCart(buyNow=false){
-    if(!activeProduct||!selectedVariant)return;
-    const key=activeProduct.id+"|"+selectedVariant.ram+"|"+selectedVariant.storage+"|"+selectedVariant.color;
-    const found=cart.find(x=>x.key===key);
-    if(found)found.qty++;else cart.push({key,id:activeProduct.id,ram:selectedVariant.ram,storage:selectedVariant.storage,color:selectedVariant.color,price:Number(selectedVariant.price),qty:1});
-    saveCart();byId("productModal").classList.remove("show");
-    if(buyNow)openCheckout();else openCart();
-  }
-  function cartTotal(){return cart.reduce((s,x)=>s+x.price*x.qty,0);}
-  function openCart(){
-    const target=byId("cartContents");
-    if(!cart.length){target.innerHTML='<div class="empty">Your cart is empty.</div>';byId("cartModal").classList.add("show");return;}
-    target.innerHTML=cart.map((x,i)=>{const p=PRODUCTS.find(p=>p.id===x.id);return `<div class="cartline"><div><b>${esc(p?p.name:"Redmi smartphone")}</b><small>${esc(x.ram)} / ${esc(x.storage)} / ${esc(x.color)}</small><small>${money(x.price)} each</small></div><div class="qty"><button onclick="changeQty(${i},-1)">−</button>${x.qty}<button onclick="changeQty(${i},1)">+</button><button class="outline" onclick="removeCart(${i})">×</button></div><strong>${money(x.price*x.qty)}</strong></div>`}).join("")+
-      `<div style="padding-top:15px"><div class="totalrow"><b>Subtotal</b><b>${money(cartTotal())}</b></div><div class="muted">Shipping and any applicable charges will be confirmed by the seller.</div><button class="primary" style="width:100%;margin-top:15px" onclick="openCheckout()">Continue to checkout</button></div>`;
-    byId("cartModal").classList.add("show");
-  }
-  function changeQty(i,d){if(!cart[i])return;cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);saveCart();openCart();}
-  function removeCart(i){cart.splice(i,1);saveCart();openCart();}
-  function openCheckout(){if(!cart.length){openCart();return;}byId("cartModal").classList.remove("show");byId("checkoutModal").classList.add("show");}
-  function orderText(data){
-    let lines=["Hello, I would like to place an order request from Redmi Mobile Store.","","CUSTOMER DETAILS",`Name: ${data.name}`,`Mobile: ${data.phone}`,`Email: ${data.email||"Not provided"}`,`Address: ${data.address}, ${data.city}, ${data.state} - ${data.pincode}`,"","ORDER ITEMS"];
-    cart.forEach((x,i)=>{const p=PRODUCTS.find(p=>p.id===x.id);lines.push(`${i+1}. ${p?p.name:"Redmi phone"} | ${x.ram} RAM | ${x.storage} | ${x.color} | Qty: ${x.qty} | ${money(x.price*x.qty)}`)});
-    lines.push("",`Subtotal: ${money(cartTotal())}`,"Please confirm final availability, total payable amount, delivery and warranty terms.");
-    return lines.join("\n");
-  }
-  byId("checkoutForm").addEventListener("submit",function(e){
-    e.preventDefault();if(!cart.length)return;
-    const data=Object.fromEntries(new FormData(this).entries());
-    if(!/^\\d{10,16}$/.test(data.phone.replace(/[ +()-]/g,""))){alert("Please enter a valid mobile number.");return;}
-    if(!/^\\d{6}$/.test(data.pincode)){alert("Please enter a valid 6-digit PIN code.");return;}
-    if(!/^91\\d{10}$/.test(STORE_WHATSAPP)){alert("Store setup required: edit STORE_WHATSAPP in the theme code with your WhatsApp number, including country code.");return;}
-    const url="https://wa.me/"+STORE_WHATSAPP+"?text="+encodeURIComponent(orderText(data));
-    window.open(url,"_blank");byId("checkoutModal").classList.remove("show");
-  });
-  byId("headerSearch").addEventListener("submit",e=>{e.preventDefault();byId("catalogSearch").value=byId("globalSearch").value;document.getElementById("products").scrollIntoView();renderProducts();});
-  ["catalogSearch","ramFilter","storageFilter","networkFilter","sortFilter"].forEach(id=>byId(id).addEventListener(id==="catalogSearch"?"input":"change",renderProducts));
-  byId("seriesButtons").addEventListener("click",e=>{const b=e.target.closest("button[data-series]");if(!b)return;const s=b.dataset.series;selectedSeries=selectedSeries===s?"":s;document.querySelectorAll("#seriesButtons button").forEach(x=>x.classList.toggle("active",x.dataset.series===selectedSeries));renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"});});
-  byId("cartOpen").addEventListener("click",openCart);
-  document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>byId(b.dataset.close).classList.remove("show")));
-  document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show");}));
-  byId("footerWhatsApp").addEventListener("click",e=>{e.preventDefault();if(/^91\\d{10}$/.test(STORE_WHATSAPP))window.open("https://wa.me/"+STORE_WHATSAPP,"_blank");else alert("Please configure STORE_WHATSAPP in the theme code.");});
-  byId("year").textContent=new Date().getFullYear();
-  renderProducts();updateCartCount();
-  //]]>
-  </script>
-  <b:section id='blogger-widgets' class='hidden' maxwidgets='1' showaddelement='no'/>
-
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Browse Redmi smartphones listed on Xiaomi India. Compare models, prices and configurations.">
+<title>Redmi Mobile Store | Redmi Smartphone Catalogue</title>
+<style>
+:root{--red:#e2231a;--ink:#171717;--muted:#6b7280;--line:#e9e9e9;--bg:#f6f6f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0001}
+.head{max-width:1200px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:900;color:var(--red);white-space:nowrap}.brand span{color:#222}
+.search{display:flex;flex:1;min-width:220px;background:#f3f3f3;border-radius:30px;overflow:hidden}
+.search input{flex:1;min-width:0;border:0;background:none;padding:13px 17px;outline:0}.search button,.btn{background:var(--red);color:white;border:0;border-radius:24px;padding:11px 19px;font-weight:700;cursor:pointer}
+nav{border-top:1px solid var(--line);display:flex;gap:24px;padding:10px max(20px,calc((100% - 1160px)/2));overflow:auto;white-space:nowrap}nav a{color:#444;text-decoration:none;font-weight:700}
+main{max-width:1200px;margin:24px auto;padding:0 18px}
+.hero{background:linear-gradient(120deg,#171717,#651a17,#bd2019);color:white;border-radius:22px;padding:34px 28px;margin-bottom:22px}
+.hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 8px}.hero p{margin:0;color:#f4dedd}
+.disclaimer{background:#fff8e8;border:1px solid #f1dfb2;border-radius:12px;padding:12px 14px;color:#6e541c;margin:16px 0;font-size:13px}
+.filters{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.filters input,.filters select{padding:11px;border:1px solid #ddd;border-radius:10px;background:#fff;min-width:145px;flex:1}
+.series{display:flex;gap:8px;overflow:auto;margin:12px 0 18px}.series button{white-space:nowrap;background:white;border:1px solid #ddd;border-radius:24px;padding:9px 15px;font-weight:700;cursor:pointer}.series button.active{border-color:var(--red);color:var(--red)}
+.count{color:var(--muted);margin:10px 0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column}
+.visual{height:190px;display:grid;place-items:center;background:linear-gradient(145deg,#f9f9f9,#ededed);position:relative}
+.phone{width:82px;height:155px;border:5px solid #222;border-radius:17px;background:linear-gradient(145deg,#343c4b,#0b1018);box-shadow:12px 15px 22px #0003;position:relative}
+.phone:before{content:"";position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:9px;background:#252b34;box-shadow:0 0 0 2px #737b84}
+.phone:after{content:"";position:absolute;top:18px;left:17px;width:7px;height:7px;background:#d7dce4;border-radius:50%;box-shadow:13px 0 #d7dce4,0 13px #d7dce4}
+.tag{position:absolute;left:12px;top:12px;background:#fff0ef;color:var(--red);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.body{padding:15px;display:flex;flex-direction:column;flex:1}.body h3{font-size:16px;line-height:1.3;margin:0 0 8px;min-height:42px}
+.meta{font-size:12px;color:var(--muted)}.price{font-size:21px;font-weight:900;margin-top:9px}.mrp{font-size:12px;color:#999;text-decoration:line-through;margin-left:7px;font-weight:400}
+.variant{font-size:12px;color:#555;margin:8px 0}.spec{font-size:12px;color:#626262;min-height:58px;margin:4px 0 12px}
+.actions{display:flex;gap:8px;margin-top:auto}.actions a{flex:1;text-align:center;text-decoration:none;padding:10px 8px;border-radius:22px;font-size:12px;font-weight:800}.official{background:var(--red);color:white}.details{border:1px solid #ddd;color:#333}
+.empty{background:white;padding:35px;border-radius:14px;text-align:center;grid-column:1/-1;color:#666}
+footer{margin-top:40px;background:#171717;color:white;padding:30px 20px;text-align:center;font-size:13px}footer a{color:#ffb4af}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.head{padding:12px}.brand{font-size:21px}.search{order:2;flex-basis:100%}main{padding:0 12px;margin:15px auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.visual{height:155px}.phone{transform:scale(.85)}.body{padding:11px}.body h3{font-size:14px;min-height:37px}.price{font-size:18px}.actions{flex-direction:column}.hero{padding:25px 20px}}
+</style></head>
+<body>
+<header><div class="head"><div class="brand">REDMI <span>STORE</span></div><form class="search" id="searchForm"><input id="q" placeholder="Search Redmi phone model..."><button>Search</button></form></div>
+<nav><a href="#top">Home</a><a href="#catalog">All Redmi Phones</a><a href="https://www.mi.com/in/product-list/redmi/" target="_blank" rel="noopener">Official Xiaomi Catalogue ↗</a></nav></header>
+<main id="top"><section class="hero"><h1>Explore Redmi Smartphones</h1><p>Browse Redmi models, compare reference prices and configurations, then check the official Xiaomi page for the latest details.</p></section>
+<div class="disclaimer"><b>Catalogue information:</b> Prices below were collected from Xiaomi India's official store listing on 17 December 2026. Prices, offers, stock and variants can change. Specifications are summarized where verified; use the official product page for complete, up-to-date specifications. This is an independent catalogue, not the official Xiaomi store.</div>
+<section id="catalog"><h2>Shop Redmi phones</h2><div class="series" id="series"></div>
+<div class="filters"><input id="search" placeholder="Search model or feature"><select id="net"><option value="">All networks</option><option>5G</option><option>4G</option></select><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A to Z</option></select></div>
+<div class="count" id="count"></div><div class="grid" id="grid"></div></section></main>
+<footer>REDMI STORE · Independent product catalogue · <a href="https://www.mi.com/in/product-list/redmi/" target="_blank" rel="noopener">Verify current models and prices on Xiaomi India</a><br><br>REDMI and Xiaomi are trademarks of their respective owners.</footer>
+<script>
+const PRODUCTS = [{"name": "Redmi Note 15 Pro+ 5G", "series": "Note", "price": 39999, "mrp": 49999, "variant": "8GB + 256GB", "more": "12GB + 256GB; 12GB + 512GB", "network": "5G", "specs": "200MP main camera; 1/1.4-inch sensor; OIS; 8MP ultra-wide; 6580mAh battery; 100W charging; IP66/IP68/IP69/IP69K; AMOLED display.", "url": "https://www.mi.com/in/product/redmi-note-15-pro-plus-5g/"}, {"name": "REDMI Note 17 Pro 5G", "series": "Note", "price": 40999, "mrp": 49999, "variant": "8GB + 128GB", "more": "8GB + 256GB; 12GB + 256GB", "network": "5G", "specs": "Official listing model; open Xiaomi page for complete specifications and current variants.", "url": "https://www.mi.com/in/product/redmi-note-17-pro-5g/"}, {"name": "Redmi 15A 5G", "series": "Number", "price": 18499, "mrp": 27999, "variant": "4GB + 64GB", "more": "4GB + 128GB; 6GB + 128GB", "network": "5G", "specs": "6300mAh typical battery; see Xiaomi product page for full specifications.", "url": "https://www.mi.com/in/product/redmi-15a-5g/"}, {"name": "REDMI 17 5G", "series": "Number", "price": 25999, "mrp": 39999, "variant": "6GB + 128GB", "more": "8GB + 128GB", "network": "5G", "specs": "Snapdragon 4 Gen 5; 6.9-inch display; 120Hz; 50MP rear camera; 7900mAh battery; 45W charging.", "url": "https://www.mi.com/in/product/redmi-17-5g/"}, {"name": "REDMI Turbo 5", "series": "Turbo", "price": 43999, "mrp": 54999, "variant": "8GB + 256GB", "more": "12GB + 256GB", "network": "5G", "specs": "Dimensity 8500-Ultra; 1.5K 120Hz AMOLED; 7540mAh battery; 100W charging; 50MP OIS camera; IP66/IP68/IP69/IP69K.", "url": "https://www.mi.com/in/product/redmi-turbo-5/"}, {"name": "REDMI Note 17 Pro Max 5G", "series": "Note", "price": 52999, "mrp": 69999, "variant": "8GB + 256GB", "more": "12GB + 256GB; 12GB + 512GB", "network": "5G", "specs": "10000mAh battery; 100W fast charging; IP69K; see official page for full details.", "url": "https://www.mi.com/in/product/redmi-note-17-pro-max-5g/"}, {"name": "REDMI Note 17 5G", "series": "Note", "price": 30999, "mrp": 39999, "variant": "6GB + 128GB", "more": "8GB + 128GB", "network": "5G", "specs": "17.75cm AMOLED display; 120Hz; 50MP rear camera; 8000mAh battery; 45W charging.", "url": "https://www.mi.com/in/product/redmi-note-17-5g/"}, {"name": "Redmi Note 15 Pro 5G", "series": "Note", "price": 31999, "mrp": 43999, "variant": "8GB + 128GB", "more": "8GB + 256GB", "network": "5G", "specs": "Dimensity 7400-Ultra; 6.83-inch 1.5K AMOLED 120Hz; 200MP OIS + 8MP ultra-wide; 6580mAh; 45W; IP66/IP68/IP69/IP69K.", "url": "https://www.mi.com/in/product/redmi-note-15-pro-5g/"}, {"name": "REDMI 17C 5G", "series": "Number", "price": 21999, "mrp": 39999, "variant": "4GB + 128GB", "more": "6GB + 128GB", "network": "5G", "specs": "Dimensity 6300; 6.9-inch 120Hz display; 50MP rear camera; 6000mAh battery; 33W charging.", "url": "https://www.mi.com/in/product/redmi-17c-5g/"}, {"name": "Redmi A7 Pro", "series": "A", "price": 15999, "mrp": 26999, "variant": "4GB + 64GB", "more": "4GB + 128GB", "network": "4G", "specs": "6.9-inch 120Hz display; 6300mAh battery; 32MP dual AI camera; IP52; 15W charging.", "url": "https://www.mi.com/in/product/redmi-a7-pro/"}, {"name": "Redmi A7", "series": "A", "price": 14999, "mrp": 25999, "variant": "3GB + 64GB", "more": "Check official listing", "network": "4G", "specs": "Official listing shows 3GB + 64GB; check Xiaomi page for complete specs and colour availability.", "url": "https://www.mi.com/in/product/redmi-a7/"}, {"name": "Redmi Note 15 5G", "series": "Note", "price": 28999, "mrp": 36999, "variant": "8GB + 128GB", "more": "Check official listing", "network": "5G", "specs": "5520mAh battery; 45W Turbo Charging; in-screen fingerprint; dual speakers; Dolby Atmos.", "url": "https://www.mi.com/in/product/redmi-note-15-5g/"}, {"name": "Redmi 15C 5G", "series": "Number", "price": 18499, "mrp": 29999, "variant": "4GB + 128GB", "more": "6GB + 128GB; 8GB + 128GB", "network": "5G", "specs": "Dimensity 6300; 6.9-inch 120Hz display; 6000mAh battery; 50MP AI dual camera; 33W charging; IP64.", "url": "https://www.mi.com/in/product/redmi-15c-5g/"}, {"name": "Redmi 15 5G", "series": "Number", "price": 21499, "mrp": 32999, "variant": "6GB + 128GB", "more": "8GB + 128GB", "network": "5G", "specs": "7900mAh battery; 45W charging; 6.9-inch 120Hz display; Snapdragon platform; check official page for full details.", "url": "https://www.mi.com/in/product/redmi-15-5g/"}, {"name": "Redmi Note 14 SE 5G", "series": "Note", "price": 19999, "mrp": null, "variant": "6GB + 128GB", "more": "Check official listing", "network": "5G", "specs": "Official store listing; verify current specifications, stock and price before ordering.", "url": "https://www.mi.com/in/product/redmi-note-14-se-5g/"}, {"name": "Redmi A5", "series": "A", "price": 8499, "mrp": 8999, "variant": "3GB + 64GB", "more": "4GB + 128GB", "network": "4G", "specs": "Official store listing; verify current specifications, stock and price before ordering.", "url": "https://www.mi.com/in/product/redmi-a5/"}, {"name": "Redmi 14C 5G", "series": "Number", "price": 9499, "mrp": 12999, "variant": "4GB + 64GB", "more": "4GB + 128GB; 6GB + 128GB", "network": "5G", "specs": "Official store listing; verify current specifications, stock and price before ordering.", "url": "https://www.mi.com/in/product/redmi-14c-5g/"}, {"name": "Redmi Note 14 Pro+ 5G", "series": "Note", "price": 28999, "mrp": 34999, "variant": "8GB + 128GB", "more": "8GB + 256GB; 12GB + 512GB", "network": "5G", "specs": "200MP main camera family; 120Hz curved AMOLED; verify exact regional variant and specs on Xiaomi page.", "url": "https://www.mi.com/in/product/redmi-note-14-pro-plus-5g/"}, {"name": "Redmi Note 14 Pro 5G", "series": "Note", "price": 23999, "mrp": 28999, "variant": "8GB + 128GB", "more": "8GB + 256GB", "network": "5G", "specs": "Dimensity 7300-Ultra; 50MP Sony LYT-600 OIS; 120Hz curved AMOLED; 5400mAh battery; 45W charging; IP68.", "url": "https://www.mi.com/in/product/redmi-note-14-pro-5g/"}, {"name": "Redmi Note 14 5G", "series": "Note", "price": 15999, "mrp": 21999, "variant": "6GB + 128GB", "more": "8GB + 128GB; 8GB + 256GB", "network": "5G", "specs": "Listed on Xiaomi India official promotional store page; check current product page for complete specs.", "url": "https://www.mi.com/in/product/redmi-note-14-5g/"}];
+const grid=document.getElementById('grid'),count=document.getElementById('count');
+let activeSeries='';
+const fmt=n=>'₹'+Number(n).toLocaleString('en-IN');
+function draw(){
+ const q=(document.getElementById('search').value||document.getElementById('q').value).toLowerCase().trim();
+ const net=document.getElementById('net').value,sort=document.getElementById('sort').value;
+ let rows=PRODUCTS.filter(p=>(!activeSeries||p.series===activeSeries)&&(!net||p.network===net)&&(!q||(p.name+' '+p.specs+' '+p.series).toLowerCase().includes(q)));
+ if(sort==='low')rows.sort((a,b)=>a.price-b.price);if(sort==='high')rows.sort((a,b)=>b.price-a.price);if(sort==='az')rows.sort((a,b)=>a.name.localeCompare(b.name));
+ count.textContent=rows.length+' Redmi models shown';
+ grid.innerHTML=rows.length?rows.map(p=>`<article class="card"><div class="visual"><span class="tag">${p.network} · ${p.series} series</span><div class="phone"></div></div><div class="body"><h3>${p.name}</h3><div class="meta">Xiaomi India catalogue reference</div><div class="price">${fmt(p.price)} ${p.mrp?`<span class="mrp">${fmt(p.mrp)}</span>`:''}</div><div class="variant"><b>Listed configuration:</b> ${p.variant}<br><b>Other listed options:</b> ${p.more}</div><div class="spec">${p.specs}</div><div class="actions"><a class="official" href="${p.url}" target="_blank" rel="noopener">Official details ↗</a><a class="details" href="${p.url}" target="_blank" rel="noopener">Variants</a></div></div></article>`).join(''):'<div class="empty">No matching Redmi phones. Clear the series or search filters.</div>';
+}
+const seriesNames=['All','Note','Number','A','Turbo'];
+document.getElementById('series').innerHTML=seriesNames.map(s=>`<button data-s="${s==='All'?'':s}" class="${s==='All'?'active':''}">${s==='All'?'All series':'Redmi '+s}</button>`).join('');
+document.getElementById('series').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;activeSeries=b.dataset.s;document.querySelectorAll('#series button').forEach(x=>x.classList.toggle('active',x===b));draw()});
+['search','net','sort'].forEach(id=>document.getElementById(id).addEventListener('input',draw));
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('search').value=document.getElementById('q').value;draw();document.getElementById('catalog').scrollIntoView()});
+draw();
+</script></body></html>
