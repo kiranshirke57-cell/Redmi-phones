@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redmi Mobile Store</title>
+<style>
+:root{--red:#e52335;--dark:#171717;--muted:#666;--line:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#191919}a{text-decoration:none;color:inherit}
+header{background:#171717;color:#fff;padding:17px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:800}.logo span{color:#f04455}header a{margin-left:20px;font-size:14px}
+.hero{background:linear-gradient(115deg,#191919,#661b25);color:white;padding:55px 20px}.hero>div{max-width:1120px;margin:auto}.hero h1{font-size:clamp(36px,6vw,58px);margin:8px 0}.hero p{color:#eee;max-width:570px;line-height:1.6}
+.wrap{max-width:1120px;margin:auto;padding:38px 20px}h2{font-size:29px;margin:0 0 8px}.muted{color:var(--muted);line-height:1.5}.tools{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}input,select,textarea{font:inherit;padding:11px;border:1px solid #ccc;border-radius:7px;max-width:100%}#search{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer;transition:.2s;background:white}.card:hover{box-shadow:0 8px 24px #00000012;transform:translateY(-2px)}
+.phone-art{height:220px;background:linear-gradient(145deg,#f5f5f5,#e9e9e9);display:grid;place-items:center}.phone-shape{width:94px;height:178px;border:5px solid #292929;border-radius:22px;background:linear-gradient(145deg,#d9d9d9,#777);position:relative;box-shadow:8px 10px 20px #0002}.phone-shape:before{content:"";position:absolute;top:8px;left:9px;width:27px;height:27px;border-radius:50%;background:#292929;box-shadow:31px 0 #292929,0 31px #292929}.phone-shape:after{content:"";position:absolute;bottom:7px;left:36px;width:16px;height:4px;border-radius:5px;background:#333}
+.card-info{padding:17px}.card h3{margin:0 0 8px}.price{color:var(--red);font-size:19px;font-weight:bold}.hint{font-size:12px;color:#777;margin-top:8px}
+.btn{border:0;border-radius:7px;background:var(--red);color:#fff;padding:12px 17px;font-weight:bold;cursor:pointer}.btn.secondary{background:#222}.btn.light{background:white;color:#222;border:1px solid #ccc}.card .btn{margin-top:13px;width:100%}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;padding:20px;overflow:auto}.modal.open{display:grid;place-items:center}.dialog{background:#fff;border-radius:15px;max-width:850px;width:100%;padding:22px;position:relative}.close{position:absolute;right:15px;top:12px;border:0;background:#eee;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}.detail{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding-top:20px}.detail .phone-art{height:310px;border-radius:12px}.detail .phone-shape{transform:scale(1.25)}.option{margin:17px 0}.option label{display:block;font-weight:bold;margin-bottom:8px}.choices{display:flex;gap:8px;flex-wrap:wrap}.choice{border:1px solid #ccc;background:white;border-radius:7px;padding:9px 13px;cursor:pointer}.choice.active{border:2px solid var(--red);color:var(--red);font-weight:bold}.total{font-size:24px;font-weight:bold;color:var(--red);margin:14px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}
+#checkout{background:#f7f7f7}.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.field{display:block;margin:13px 0;font-size:14px;font-weight:bold}.field input,.field textarea{display:block;width:100%;margin-top:7px;font-weight:normal}.paybox{background:#fffafa;border:1px dashed #d99;padding:17px;border-radius:9px}.note{font-size:13px;line-height:1.6;color:#666}
+footer{background:#171717;color:#ddd;text-align:center;padding:25px;font-size:13px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.detail,.checkout-grid{grid-template-columns:1fr}.detail .phone-art{height:230px}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}header{padding:15px 18px}header a{margin-left:10px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">redmi<span>.</span>store</a><nav><a href="#phones">Phones</a><a href="#checkout">Checkout</a></nav></header>
+<section class="hero"><div><div style="color:#ffb8bf;letter-spacing:2px;font-size:12px">REDMI MOBILE STORE</div><h1>Choose your Redmi.</h1><p>Tap any phone card or picture to view its options. Every phone is listed at the fixed price of ₹999.</p><a class="btn" href="#phones">Shop phones</a></div></section>
+<main>
+<section class="wrap" id="phones"><h2>Shop Redmi phones</h2><p class="muted">Select a phone to view colour and storage options.</p>
+<div class="tools"><input id="search" placeholder="Search phones..."><select id="filter"><option value="all">All series</option><option value="Note">Redmi Note</option><option value="Number">Redmi Number</option><option value="A">Redmi A</option></select></div>
+<div class="grid" id="grid"></div></section>
+<section id="checkout"><div class="wrap"><h2>Checkout</h2><p class="muted">Your selected item will appear here. Payment is processed by Razorpay.</p>
+<div class="checkout-grid"><div class="panel"><h3>Delivery details</h3><form id="details">
+<label class="field">Full name<input required name="name" placeholder="Full name"></label>
+<label class="field">Mobile number<input required name="phone" type="tel" placeholder="Mobile number"></label>
+<label class="field">Email address<input required name="email" type="email" placeholder="Email address"></label>
+<label class="field">Shipping address<textarea required name="address" rows="3" placeholder="Full address with PIN code"></textarea></label>
+<label class="field">Selected phone<input id="orderItem" readonly required placeholder="Choose a phone first"></label>
+<button class="btn" type="submit">Review details</button><p id="reviewMsg" class="note" aria-live="polite"></p></form></div>
+<div class="panel"><h3>Pay ₹999 with Razorpay</h3><div class="paybox"><p class="note">Use the Razorpay payment button below. The payment button must also be configured for ₹999 in your Razorpay Dashboard.</p>
+<form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UDDwy7trlNUITI" async></script></form></div>
+<p class="note">No order emails are sent. This static website does not save customer details in a database or Google Sheet. Verify payments manually in Razorpay.</p></div></div></div></section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="detailName"><div class="dialog"><button class="close" id="close" aria-label="Close">×</button><div class="detail"><div class="phone-art"><div class="phone-shape" id="phoneShape"></div></div><div><h2 id="detailName">Redmi phone</h2><p class="muted">Choose your preferred colour and configuration.</p>
+<div class="option"><label>Colour</label><div class="choices" id="colours"></div></div>
+<div class="option"><label>RAM / Storage</label><div class="choices" id="storage"></div></div>
+<div class="total">₹999</div><p class="note">Fixed listed price for every phone and configuration.</p>
+<div class="actions"><button class="btn secondary" id="addCart">Add to Cart</button><button class="btn" id="buyNow">Buy Now</button></div><p id="cartMsg" class="note" aria-live="polite"></p>
+</div></div></div></div>
+<footer>© <span id="year"></span> Redmi Mobile Store · Independent storefront, not affiliated with Xiaomi.</footer>
+<script>
+const products=[
+{name:"Redmi Note Series",series:"Note",desc:"Redmi Note smartphone range"},
+{name:"Redmi Note Pro Series",series:"Note",desc:"Redmi Note Pro range"},
+{name:"Redmi Number Series",series:"Number",desc:"Redmi number-series smartphones"},
+{name:"Redmi A Series",series:"A",desc:"Redmi A-series smartphones"},
+{name:"Redmi C Series",series:"A",desc:"Redmi C-series smartphones"},
+{name:"Redmi 5G Series",series:"Number",desc:"Redmi 5G smartphone range"}
+];
+let selected=null,colour="Black",storage="6GB / 128GB",cart=[];
+const grid=document.getElementById('grid');
+function render(){let q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('filter').value;grid.innerHTML='';
+products.filter(p=>(p.name.toLowerCase().includes(q))&&(f==='all'||p.series===f)).forEach(p=>{let card=document.createElement('article');card.className='card';card.innerHTML=`<div class="phone-art"><div class="phone-shape"></div></div><div class="card-info"><h3>${p.name}</h3><p class="muted">${p.desc}</p><div class="price">₹999</div><div class="hint">Tap image or card to view options</div><button class="btn">View phone & options</button></div>`;card.addEventListener('click',()=>openProduct(p));grid.appendChild(card);});}
+function openProduct(p){selected=p;colour='Black';storage='6GB / 128GB';document.getElementById('detailName').textContent=p.name;document.getElementById('cartMsg').textContent='';makeChoices('colours',['Black','Blue','White'],colour,v=>colour=v);makeChoices('storage',['4GB / 64GB','6GB / 128GB','8GB / 256GB'],storage,v=>storage=v);document.getElementById('modal').classList.add('open');}
+function makeChoices(id,values,current,change){let box=document.getElementById(id);box.innerHTML='';values.forEach(v=>{let b=document.createElement('button');b.type='button';b.className='choice'+(v===current?' active':'');b.textContent=v;b.addEventListener('click',()=>{change(v);[...box.children].forEach(x=>x.classList.toggle('active',x===b));});box.appendChild(b);});}
+function chosenText(){return `${selected.name} · ${colour} · ${storage} · ₹999`;}
+function selectForCheckout(){document.getElementById('orderItem').value=chosenText();document.getElementById('modal').classList.remove('open');document.getElementById('checkout').scrollIntoView({behavior:'smooth'});}
+document.getElementById('addCart').onclick=()=>{cart.push(chosenText());document.getElementById('cartMsg').textContent='Added to cart. Cart items: '+cart.length;};
+document.getElementById('buyNow').onclick=selectForCheckout;
+document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open');});
+document.getElementById('search').addEventListener('input',render);document.getElementById('filter').addEventListener('change',render);
+document.getElementById('details').addEventListener('submit',e=>{e.preventDefault();document.getElementById('reviewMsg').textContent='Details checked in this browser. No email will be sent and no customer database is used. Continue to Razorpay to pay.';});
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script>
+</body></html>
