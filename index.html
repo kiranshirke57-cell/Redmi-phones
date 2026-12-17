@@ -1,107 +1,344 @@
 
-function draw(){
-  const q=(document.getElementById('search').value||
-    document.getElementById('q').value).toLowerCase().trim();
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore Redmi smartphones, specifications, configurations and comparison guides.">
+<title>Redmi Phone Guide | Smartphone Catalogue</title>
 
-  const net=document.getElementById('net').value;
-  const sort=document.getElementById('sort').value;
+<style>
+:root {
+  --red:#e2231a;
+  --dark:#171717;
+  --muted:#777;
+  --bg:#f5f5f5;
+  --line:#e9e9e9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,sans-serif;line-height:1.5}
+header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px #0001}
+.header{max-width:1200px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;color:var(--red)}
+.logo span{color:#222}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#333;text-decoration:none;font-weight:bold}
+main{max-width:1200px;margin:25px auto;padding:0 18px}
+.hero{background:linear-gradient(120deg,#171717,#701b19,#d9231b);color:white;padding:42px 28px;border-radius:20px;margin-bottom:22px}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px}
+.hero p{margin:0;color:#f6dddd}
+.searchbar{display:flex;gap:10px;margin:20px 0}
+.searchbar input{flex:1;min-width:0;padding:14px;border:1px solid #ddd;border-radius:25px;font-size:15px}
+button,select{font:inherit}
+.btn{background:var(--red);color:white;border:0;border-radius:25px;padding:11px 18px;font-weight:bold;cursor:pointer}
+.btn:hover{background:#b91c16}
+.filters{display:flex;gap:10px;flex-wrap:wrap;background:white;padding:14px;border-radius:14px;margin-bottom:18px}
+.filters select{flex:1;min-width:140px;padding:11px;border:1px solid #ddd;border-radius:9px;background:white}
+.series{display:flex;gap:8px;overflow-x:auto;padding:5px 0 15px}
+.series button{white-space:nowrap;background:white;border:1px solid #ddd;border-radius:22px;padding:9px 16px;cursor:pointer;font-weight:bold}
+.series button.active{color:var(--red);border-color:var(--red)}
+.count{color:var(--muted);margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.phone-image{height:190px;background:linear-gradient(145deg,#fafafa,#e9e9e9);display:grid;place-items:center;position:relative}
+.phone{width:82px;height:155px;border:5px solid #252525;border-radius:17px;background:linear-gradient(145deg,#596477,#10151d);position:relative;box-shadow:8px 10px 18px #0003}
+.phone:before{content:"";position:absolute;top:9px;left:8px;width:27px;height:27px;border-radius:8px;background:#252b34;box-shadow:0 0 0 2px #9ba3ad}
+.phone:after{content:"";position:absolute;top:17px;left:17px;width:7px;height:7px;border-radius:50%;background:#eee;box-shadow:13px 0 #eee,0 13px #eee}
+.tag{position:absolute;top:12px;left:12px;background:#fff0ef;color:var(--red);border-radius:20px;padding:5px 9px;font-size:11px;font-weight:bold}
+.card-body{padding:15px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:16px;min-height:42px;margin:0 0 7px}
+.muted{color:var(--muted);font-size:12px}
+.price{font-size:22px;font-weight:900;margin:10px 0 4px}
+.old-price{font-size:12px;color:#999;text-decoration:line-through;font-weight:normal}
+.summary{font-size:13px;color:#555;min-height:55px}
+.card .btn{width:100%;margin-top:auto}
+.notice{background:#fff8e8;border:1px solid #f0dfb6;color:#70551a;padding:13px;border-radius:12px;margin:18px 0;font-size:13px}
+footer{background:#171717;color:white;text-align:center;padding:30px 15px;margin-top:40px}
+footer a{color:#ffb4af}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;overflow-y:auto;padding:18px}
+.modal.open{display:block}
+.modal-box{max-width:850px;background:white;margin:20px auto;border-radius:18px;overflow:hidden}
+.modal-head{background:#171717;color:white;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modal-head h2{font-size:21px;margin:0}
+.close{background:var(--red);border:0;color:white;padding:10px 15px;border-radius:20px;cursor:pointer}
+.modal-body{padding:22px}
+.detail-visual{height:240px;border-radius:14px;background:linear-gradient(145deg,#fafafa,#e6e6e6);display:grid;place-items:center}
+.detail-visual .phone{transform:scale(1.25)}
+.detail-price{font-size:28px;font-weight:900;color:var(--red);margin:12px 0}
+.detail-section{margin-top:25px}
+.detail-section h3{border-bottom:2px solid var(--red);padding-bottom:8px}
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table td{padding:11px;border-bottom:1px solid #eee;vertical-align:top}
+.spec-table td:first-child{font-weight:bold;width:38%}
+.back-btn{margin-top:25px}
+.empty{background:white;padding:30px;text-align:center;border-radius:12px;grid-column:1/-1}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .phone-image{height:155px}
+ .phone{transform:scale(.85)}
+ .card-body{padding:11px}
+ .card h3{font-size:14px}
+ .price{font-size:18px}
+ .hero{padding:28px 20px}
+ .modal{padding:8px}
+ .modal-box{margin:8px auto}
+ .modal-body{padding:15px}
+ .spec-table td{padding:9px 5px;font-size:13px}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
 
-  let rows=PRODUCTS.filter(p=>
-    (!activeSeries||p.series===activeSeries)&&
-    (!net||p.network===net)&&
-    (!q||(p.name+' '+p.specs+' '+p.series).toLowerCase().includes(q))
-  );
+<body>
 
-  if(sort==='low') rows.sort((a,b)=>a.price-b.price);
-  if(sort==='high') rows.sort((a,b)=>b.price-a.price);
-  if(sort==='az') rows.sort((a,b)=>a.name.localeCompare(b.name));
+<header>
+ <div class="header">
+  <div class="logo">REDMI <span>PHONE GUIDE</span></div>
+  <nav>
+   <a href="#home">Home</a>
+   <a href="#catalogue">All Phones</a>
+   <a href="#about">About</a>
+  </nav>
+ </div>
+</header>
 
-  count.textContent=rows.length+' Redmi models shown';
+<main id="home">
 
-  grid.innerHTML=rows.length ? rows.map(p=>`
-    <article class="card">
-      <div class="visual">
-        <span class="tag">${p.network} · ${p.series} series</span>
-        <div class="phone"></div>
-      </div>
+<section class="hero">
+ <h1>Explore Redmi Smartphones</h1>
+ <p>Discover Redmi phone models, specifications, configurations and features.</p>
+</section>
 
-      <div class="body">
-        <h3>${p.name}</h3>
-        <div class="meta">Redmi smartphone catalogue</div>
-        <div class="price">${fmt(p.price)}
-          ${p.mrp?`<span class="mrp">${fmt(p.mrp)}</span>`:''}
-        </div>
+<div class="notice">
+ <b>Independent information website:</b>
+ Prices and specifications are reference information and may change.
+ Please verify current details before purchasing. This website is not
+ affiliated with Xiaomi or Redmi.
+</div>
 
-        <div class="variant">
-          <b>RAM / Storage:</b> ${p.variant}
-        </div>
+<section id="catalogue">
+ <h2>Redmi Smartphone Catalogue</h2>
 
-        <div class="spec">${p.specs}</div>
+ <div class="searchbar">
+  <input id="search" type="search" placeholder="Search Redmi model or feature...">
+  <button class="btn" onclick="render()">Search</button>
+ </div>
 
-        <div class="actions">
-          <button class="btn" onclick="openCatalog('${PRODUCTS.indexOf(p)}')">
-            Full Catalogue
-          </button>
-        </div>
-      </div>
-    </article>
-  `).join('') :
-  '<div class="empty">No matching Redmi phones found.</div>';
+ <div class="series" id="series"></div>
+
+ <div class="filters">
+  <select id="network">
+   <option value="">All Networks</option>
+   <option value="5G">5G</option>
+   <option value="4G">4G</option>
+  </select>
+
+  <select id="sort">
+   <option value="featured">Featured</option>
+   <option value="low">Price: Low to High</option>
+   <option value="high">Price: High to Low</option>
+   <option value="az">Name: A to Z</option>
+  </select>
+ </div>
+
+ <div class="count" id="count"></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section id="about" class="notice">
+ <h2>About Redmi Phone Guide</h2>
+ This website provides an independent catalogue of Redmi smartphone
+ models, reference specifications and configuration information.
+ Product information should be checked against the manufacturer's
+ latest documentation.
+</section>
+
+</main>
+
+<footer>
+ <b>REDMI PHONE GUIDE</b>
+ <p>Independent smartphone information catalogue.</p>
+ <p>Redmi and Xiaomi are trademarks of their respective owners.</p>
+ <p><a href="#home">Back to top</a></p>
+</footer>
+
+<!-- INTERNAL PRODUCT DETAIL WINDOW -->
+<div class="modal" id="productModal" onclick="outsideClose(event)">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2 id="detailTitle">Phone Catalogue</h2>
+   <button class="close" onclick="closeDetails()">Close ✕</button>
+  </div>
+  <div class="modal-body" id="detailBody"></div>
+ </div>
+</div>
+
+<script>
+const PRODUCTS = [
+{name:"Redmi Note 15 Pro+ 5G",series:"Note",price:39999,mrp:49999,ram:"8GB",storage:"256GB",other:"12GB + 256GB; 12GB + 512GB",network:"5G",specs:"200MP main camera; 1/1.4-inch sensor; OIS; 8MP ultra-wide; 6580mAh battery; 100W charging; IP66/IP68/IP69/IP69K; AMOLED display."},
+{name:"REDMI Note 17 Pro 5G",series:"Note",price:40999,mrp:49999,ram:"8GB",storage:"128GB",other:"8GB + 256GB; 12GB + 256GB",network:"5G",specs:"Official listing model in the supplied catalogue. Detailed specifications require verification."},
+{name:"Redmi 15A 5G",series:"Number",price:18499,mrp:27999,ram:"4GB",storage:"64GB",other:"4GB + 128GB; 6GB + 128GB",network:"5G",specs:"6300mAh typical battery. Further specifications require verification."},
+{name:"REDMI 17 5G",series:"Number",price:25999,mrp:39999,ram:"6GB",storage:"128GB",other:"8GB + 128GB",network:"5G",specs:"Snapdragon 4 Gen 5; 6.9-inch display; 120Hz; 50MP rear camera; 7900mAh battery; 45W charging."},
+{name:"REDMI Turbo 5",series:"Turbo",price:43999,mrp:54999,ram:"8GB",storage:"256GB",other:"12GB + 256GB",network:"5G",specs:"Dimensity 8500-Ultra; 1.5K 120Hz AMOLED; 7540mAh battery; 100W charging; 50MP OIS camera; IP66/IP68/IP69/IP69K."},
+{name:"REDMI Note 17 Pro Max 5G",series:"Note",price:52999,mrp:69999,ram:"8GB",storage:"256GB",other:"12GB + 256GB; 12GB + 512GB",network:"5G",specs:"10000mAh battery; 100W fast charging; IP69K. Further specifications require verification."},
+{name:"REDMI Note 17 5G",series:"Note",price:30999,mrp:39999,ram:"6GB",storage:"128GB",other:"8GB + 128GB",network:"5G",specs:"17.75cm AMOLED display; 120Hz; 50MP rear camera; 8000mAh battery; 45W charging."},
+{name:"Redmi Note 15 Pro 5G",series:"Note",price:31999,mrp:43999,ram:"8GB",storage:"128GB",other:"8GB + 256GB",network:"5G",specs:"Dimensity 7400-Ultra; 6.83-inch 1.5K AMOLED 120Hz; 200MP OIS + 8MP ultra-wide; 6580mAh; 45W; IP66/IP68/IP69/IP69K."},
+{name:"REDMI 17C 5G",series:"Number",price:21999,mrp:39999,ram:"4GB",storage:"128GB",other:"6GB + 128GB",network:"5G",specs:"Dimensity 6300; 6.9-inch 120Hz display; 50MP rear camera; 6000mAh battery; 33W charging."},
+{name:"Redmi A7 Pro",series:"A",price:15999,mrp:26999,ram:"4GB",storage:"64GB",other:"4GB + 128GB",network:"4G",specs:"6.9-inch 120Hz display; 6300mAh battery; 32MP dual AI camera; IP52; 15W charging."},
+{name:"Redmi A7",series:"A",price:14999,mrp:25999,ram:"3GB",storage:"64GB",other:"Check current listing",network:"4G",specs:"The supplied catalogue lists 3GB + 64GB. Full specifications require verification."},
+{name:"Redmi Note 15 5G",series:"Note",price:28999,mrp:36999,ram:"8GB",storage:"128GB",other:"Check current listing",network:"5G",specs:"5520mAh battery; 45W Turbo Charging; in-screen fingerprint; dual speakers; Dolby Atmos."},
+{name:"Redmi 15C 5G",series:"Number",price:18499,mrp:29999,ram:"4GB",storage:"128GB",other:"6GB + 128GB; 8GB + 128GB",network:"5G",specs:"Dimensity 6300; 6.9-inch 120Hz display; 6000mAh battery; 50MP AI dual camera; 33W charging; IP64."},
+{name:"Redmi 15 5G",series:"Number",price:21499,mrp:32999,ram:"6GB",storage:"128GB",other:"8GB + 128GB",network:"5G",specs:"7900mAh battery; 45W charging; 6.9-inch 120Hz display. Full processor details require verification."},
+{name:"Redmi Note 14 SE 5G",series:"Note",price:19999,mrp:null,ram:"6GB",storage:"128GB",other:"Check current listing",network:"5G",specs:"Complete specifications and colour availability require verification."},
+{name:"Redmi A5",series:"A",price:8499,mrp:8999,ram:"3GB",storage:"64GB",other:"4GB + 128GB",network:"4G",specs:"Complete specifications require verification."},
+{name:"Redmi 14C 5G",series:"Number",price:9499,mrp:12999,ram:"4GB",storage:"64GB",other:"4GB + 128GB; 6GB + 128GB",network:"5G",specs:"Complete specifications require verification."},
+{name:"Redmi Note 14 Pro+ 5G",series:"Note",price:28999,mrp:34999,ram:"8GB",storage:"128GB",other:"8GB + 256GB; 12GB + 512GB",network:"5G",specs:"200MP main camera family; 120Hz curved AMOLED. Confirm exact regional variant."},
+{name:"Redmi Note 14 Pro 5G",series:"Note",price:23999,mrp:28999,ram:"8GB",storage:"128GB",other:"8GB + 256GB",network:"5G",specs:"Dimensity 7300-Ultra; 50MP Sony LYT-600 OIS; 120Hz curved AMOLED; 5400mAh battery; 45W charging; IP68."},
+{name:"Redmi Note 14 5G",series:"Note",price:15999,mrp:21999,ram:"6GB",storage:"128GB",other:"8GB + 128GB; 8GB + 256GB",network:"5G",specs:"Complete specifications require verification."}
+];
+
+const grid=document.getElementById("grid");
+const count=document.getElementById("count");
+let activeSeries="All";
+
+function money(value){
+ return "₹"+Number(value).toLocaleString("en-IN");
 }
 
-function openCatalog(index){
-  const p=PRODUCTS[Number(index)];
-  if(!p) return;
+function render(){
+ const query=document.getElementById("search").value.toLowerCase().trim();
+ const network=document.getElementById("network").value;
+ const sort=document.getElementById("sort").value;
 
-  document.getElementById('detailTitle').textContent=p.name;
+ let list=PRODUCTS.filter(p=>
+  (activeSeries==="All"||p.series===activeSeries)&&
+  (!network||p.network===network)&&
+  (!query||(p.name+" "+p.specs+" "+p.series).toLowerCase().includes(query))
+ );
 
-  document.getElementById('detailContent').innerHTML=`
-    <div class="visual" style="height:230px">
-      <div class="phone"></div>
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+
+ count.textContent=list.length+" phones found";
+
+ if(!list.length){
+  grid.innerHTML='<div class="empty">No matching Redmi phones found.</div>';
+  return;
+ }
+
+ grid.innerHTML=list.map(p=>{
+  const index=PRODUCTS.indexOf(p);
+  return `
+   <article class="card">
+    <div class="phone-image">
+     <span class="tag">${p.network} · ${p.series}</span>
+     <div class="phone"></div>
     </div>
-
-    <h2>${p.name}</h2>
-    <div class="catalog-price">${fmt(p.price)}</div>
-    <p>Reference listed price. Verify current pricing and availability.</p>
-
-    <div class="catalog-section">
-      <h3>Basic Information</h3>
-      <table class="catalog-table">
-        <tr><td>Model</td><td>${p.name}</td></tr>
-        <tr><td>Series</td><td>${p.series}</td></tr>
-        <tr><td>Network</td><td>${p.network}</td></tr>
-        <tr><td>Listed RAM / Storage</td><td>${p.variant}</td></tr>
-        <tr><td>Other configurations</td><td>${p.more}</td></tr>
-      </table>
+    <div class="card-body">
+     <h3>${p.name}</h3>
+     <div class="muted">Redmi smartphone catalogue</div>
+     <div class="price">${money(p.price)}
+      ${p.mrp?`<span class="old-price">${money(p.mrp)}</span>`:""}
+     </div>
+     <p class="summary">${p.specs}</p>
+     <button class="btn" onclick="showDetails(${index})">View Full Catalogue</button>
     </div>
-
-    <div class="catalog-section">
-      <h3>Technical Specifications</h3>
-      <p>${p.specs}</p>
-      <p>Additional specifications have not yet been verified for this listing.</p>
-    </div>
-
-    <div class="catalog-section">
-      <h3>Price Information</h3>
-      <table class="catalog-table">
-        <tr><td>Reference price</td><td>${fmt(p.price)}</td></tr>
-        <tr><td>Reference MRP</td><td>${p.mrp?fmt(p.mrp):'Not listed'}</td></tr>
-      </table>
-    </div>
-
-    <div class="catalog-section">
-      <h3>About this catalogue</h3>
-      <p>This is an independent Redmi information catalogue.
-      Prices, colours, configurations and specifications should be
-      checked against current manufacturer information.</p>
-    </div>
-  `;
-
-  document.getElementById('catalogModal').classList.add('show');
-  document.body.style.overflow='hidden';
+   </article>`;
+ }).join("");
 }
 
-function closeCatalog(){
-  document.getElementById('catalogModal').classList.remove('show');
-  document.body.style.overflow='';
+function showDetails(index){
+ const p=PRODUCTS[index];
+ if(!p)return;
+
+ document.getElementById("detailTitle").textContent=p.name;
+
+ document.getElementById("detailBody").innerHTML=`
+  <div class="detail-visual"><div class="phone"></div></div>
+
+  <h2>${p.name}</h2>
+  <div class="detail-price">${money(p.price)}</div>
+  <p class="muted">Reference price from the existing catalogue. Not a live selling price.</p>
+
+  <div class="detail-section">
+   <h3>Basic Information</h3>
+   <table class="spec-table">
+    <tr><td>Model</td><td>${p.name}</td></tr>
+    <tr><td>Series</td><td>${p.series}</td></tr>
+    <tr><td>Network</td><td>${p.network}</td></tr>
+    <tr><td>RAM</td><td>${p.ram}</td></tr>
+    <tr><td>Storage</td><td>${p.storage}</td></tr>
+    <tr><td>Other configurations</td><td>${p.other}</td></tr>
+   </table>
+  </div>
+
+  <div class="detail-section">
+   <h3>Technical Specifications</h3>
+   <p>${p.specs}</p>
+   <p class="muted">Only the information currently available in this catalogue is shown. Unverified specifications have not been invented.</p>
+  </div>
+
+  <div class="detail-section">
+   <h3>Price Information</h3>
+   <table class="spec-table">
+    <tr><td>Reference price</td><td>${money(p.price)}</td></tr>
+    <tr><td>Reference MRP</td><td>${p.mrp?money(p.mrp):"Not listed"}</td></tr>
+   </table>
+  </div>
+
+  <div class="detail-section">
+   <h3>Colours and Images</h3>
+   <p>Colour options and genuine product photographs have not yet been added for this model.</p>
+  </div>
+
+  <div class="detail-section">
+   <h3>Important Information</h3>
+   <p>Prices, variants, specifications and availability may change. Confirm details using current manufacturer information before making a purchase.</p>
+  </div>
+
+  <button class="btn back-btn" onclick="closeDetails()">← Back to all phones</button>
+ `;
+
+ document.getElementById("productModal").classList.add("open");
+ document.body.style.overflow="hidden";
 }
+
+function closeDetails(){
+ document.getElementById("productModal").classList.remove("open");
+ document.body.style.overflow="";
+}
+
+function outsideClose(event){
+ if(event.target.id==="productModal")closeDetails();
+}
+
+document.getElementById("series").innerHTML=
+ ["All","Note","Number","A","Turbo"].map(s=>
+  `<button class="${s==="All"?"active":""}" data-series="${s}">${s==="All"?"All Series":"Redmi "+s}</button>`
+ ).join("");
+
+document.getElementById("series").addEventListener("click",event=>{
+ const button=event.target.closest("button[data-series]");
+ if(!button)return;
+ activeSeries=button.dataset.series;
+ document.querySelectorAll("#series button").forEach(b=>
+  b.classList.toggle("active",b===button)
+ );
+ render();
+});
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("network").addEventListener("change",render);
+document.getElementById("sort").addEventListener("change",render);
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")closeDetails();
+});
+
+render();
+</script>
+
+</body>
+</html>
